@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 210">
+<defs>
+<pattern id="panels" width="16" height="18" patternUnits="userSpaceOnUse"><rect width="16" height="18" fill="#294963" stroke="#9dc2bf" stroke-width="1.4"/></pattern>
+<g id="wing"><rect y="-19" x="36" width="78" height="38" rx="2" fill="url(#panels)"/><path d="M36 0h78M75-19v38" fill="none" stroke="#152739" stroke-width="2.4"/></g>
+</defs>
+<g transform="translate(141 97) rotate(29)" stroke="#162e3a" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#eb852d" d="M-48-5h96V5h-96z"/><use href="#wing"/><use href="#wing" transform="rotate(180)"/>
+<rect x="-24" y="-39" width="48" height="75" rx="9" fill="#fb792e"/><path fill="#ffb544" d="M-24-30q0-9 9-9H-5V34h-10q-9 0-9-9Z"/><path fill="#fff6d9" d="M-24-26h48v14h-48zm0 42h48v13h-48z"/>
+<path fill="#355468" d="M-13-39v-12h26v12ZM-9 36v15H9V36Z"/><path fill="#ffefc2" d="M-30 65q30-44 60 0Z"/><path fill="#2d5866" d="M-30 65q30-13 60 0-30 13-60 0Z"/><path d="M0 66v12m-16-95h7M-12 1h7" fill="none"/><circle cy="79" r="4" fill="#ff792c"/>
+<path fill="none" stroke-width="2.2" d="M-12 88q12 9 24 0m-32 7q20 15 40 0m-48 7q28 21 56 0"/>
+</g>
+<path fill="#fffcdd" stroke="#17353b" stroke-width="2" d="M75 11l3 10 10 3-10 3-3 10-3-10-10-3 10-3ZM224 59l2 7 7 2-7 2-2 7-2-7-7-2 7-2ZM172 162l2 8 8 2-8 2-2 8-2-8-8-2 8-2Z"/></svg>

@@ -1,8 +1,18 @@
 # Kalimantan Hotspot Forecasting
 
+**[Buka dashboard BaraKal](https://barakal.vercel.app/)** · [Coba simulasi](https://barakal.vercel.app/?halaman=simulasi&wilayah=Paser) · [Evaluasi model](https://barakal.vercel.app/?halaman=evaluasi) · [Kode dashboard](dashboard/)
+
 Proyek **MLOps** untuk memprediksi potensi **lonjakan aktivitas hotspot (SPIKE / NO SPIKE)** pada 56 kabupaten/kota di Kalimantan dalam horizon **1–3 hari ke depan**. Model yang digunakan adalah **Random Forest**, dengan **Persistence** sebagai baseline pembanding.
 
 Proyek mencakup pengolahan data NASA FIRMS, eksperimen MLflow, versioning DVC, otomatisasi GitHub Actions, orkestrasi Docker Compose, horizontal scaling, serta observability dan deteksi data drift menggunakan Prometheus dan Grafana.
+
+## Demo interaktif BaraKal
+
+Pilih kabupaten atau kota dan tanggal pengamatan dari **1 Agustus hingga 27 September 2026**. Peta dan grafik menampilkan deteksi NASA FIRMS. Tabel wilayah membandingkan prediksi model dengan kejadian aktual. Pada halaman simulasi, ubah riwayat delapan hari untuk melihat pengaruhnya terhadap skor prediksi.
+
+Dashboard React dan TypeScript menjalankan 100 pohon Random Forest v1 langsung di browser. [Pengujian](dashboard/tests/model.test.mjs) membandingkan seluruh 3.248 skor uji dengan hasil Python hingga toleransi 1e-10. Demo memakai data historis dan tidak ditujukan untuk peringatan dini kebakaran.
+
+Panduan menjalankan aplikasi dan mengekspor model tersedia di [dashboard/README.md](dashboard/README.md).
 
 ## Data Source
 
@@ -17,6 +27,7 @@ Proyek mencakup pengolahan data NASA FIRMS, eksperimen MLflow, versioning DVC, o
 mlops-kalimantan-hotspot-forecasting/
 ├── .github/workflows/mlops-automation.yaml   # CI/CD LK08
 ├── .dvc/config                                # konfigurasi remote DVC
+├── dashboard/                                 # BaraKal, aplikasi React dan TypeScript untuk Vercel
 ├── api/app.py                                 # REST API inferensi & tracking
 ├── data/raw/                                  # data FIRMS dan referensi wilayah
 ├── data/processed/                            # data hasil preprocessing & DVC
@@ -317,7 +328,7 @@ pada ketiga fitur dengan PSI di atas 0,2.
 
 ## Keterbatasan
 
-- Sistem masih berupa prototipe praktikum, belum dilengkapi autentikasi API, alerting otomatis yang tervalidasi, dan deployment publik.
+- Dashboard BaraKal tersedia untuk publik di Vercel. API dan layanan Docker tetap berjalan terpisah di lingkungan lokal. Autentikasi API dan peringatan otomatis belum divalidasi.
 - Model menunjukkan *false positive* tinggi dan *distribution shift* pada evaluasi sebelumnya; status Production bukan jaminan siap digunakan secara operasional.
 - Model perlu ditarik dari DagsHub sebelum build; database MLflow LK09 tidak otomatis memuat riwayat registry LK07–LK08, dan replikasi dari clone bersih belum diuji menyeluruh.
 - Named volumes bertahan saat container dibuat ulang, tetapi tidak menggantikan mekanisme backup pada host lain.
